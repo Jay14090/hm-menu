@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostel Mode</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;font:15px system-ui,sans-serif;background:var(--tg-theme-secondary-bg-color,#f1f1f4);color:var(--tg-theme-hint-color,#888)}</style>
+</head><body><div id="m">Opening the menu…</div>
+<script>
+// Fixed entry point registered in BotFather. The live app runs on the host's machine behind a tunnel;
+// the start param carries "<session>__<tunnel subdomain>". Only *.trycloudflare.com targets are allowed.
+var tg = window.Telegram && Telegram.WebApp;
+var p = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get("tgWebAppStartParam") || "";
+var parts = p.split("__"), sid = parts[0], sub = parts[1] || "";
+if (/^[a-z0-9]{4,12}$/.test(sid) && /^[a-z0-9-]{3,63}$/.test(sub)) {
+  location.replace("https://" + sub + ".trycloudflare.com/app/?sid=" + encodeURIComponent(sid) + location.hash);
+} else {
+  document.getElementById("m").textContent = "This menu link has expired. Ask the host to send /status in the group.";
+}
+</script></body></html>
